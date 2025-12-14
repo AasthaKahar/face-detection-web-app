@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Face Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+
+<div class="glass-card">
+    <h1>AI Face Detection</h1>
+    <p class="subtitle">Real-time Computer Vision Web App</p>
+
+    <!-- Camera -->
+    <div class="camera-box">
+        <img src="{{ url_for('video_feed') }}" id="video">
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button id="captureBtn">📸 Capture Face</button>
+        <div class="counter">Captured: <span id="count">{{ images|length }}</span></div>
+    </div>
+
+    <!-- Gallery -->
+    <h3>Captured Faces</h3>
+    <div class="gallery">
+        {% for img in images %}
+        <div class="img-card">
+            <img src="../{{ img }}">
+            <a href="../{{ img }}" download>⬇️</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast">Face Captured Successfully ✅</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
